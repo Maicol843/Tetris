@@ -8,8 +8,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="estilo.css">
 </head>
-<body>
-
+<body class="container">
     <div class="container text-center">
         <div id="start-screen" class="row justify-content-center">
             <div class="portada col-md-6 p-5 rounded border border-secondary shadow-lg">
@@ -39,26 +38,30 @@
             </div>
         </div>
 
-        <div id="game-over-screen" class="row justify-content-center">
-            <div class="col-md-6 bg-dark p-5 rounded border border-danger shadow-lg">
-                <h1 class="display-4 fw-bold text-danger mb-3">GAME OVER</h1>
-                <h4 class="mb-4">Tu puntuación: <span id="final-score" class="text-warning">0</span></h4>
-                
-                <h5 class="text-start mb-3 text-muted">🏆 Mejores Puntajes:</h5>
-                <table class="table table-dark table-striped border border-secondary">
-                    <thead>
-                        <tr>
-                            <th scope="col">#</th>
-                            <th scope="col">Puntaje</th>
-                            <th scope="col">Tiempo</th>
-                            <th scope="col">Fecha</th>
-                        </tr>
-                    </thead>
-                    <tbody id="high-scores-body">
-                        </tbody>
-                </table>
-
-                <button id="btn-restart" class="btn btn-outline-light btn-lg mt-3">Jugar de Nuevo</button>
+        <div class="container">
+            <div id="game-over-screen" class="row">
+                <div class="d-flex justify-content-center align-items-center">
+                    <div class="game-over col-md-6 p-3 rounded border border-danger shadow-lg">
+                        <h1 class="display-4 fw-bold text-danger mb-3">GAME OVER</h1>
+                        <h4 class="mb-4">Tu puntuación: <span id="final-score" class="text-warning">0</span></h4>
+                    
+                        <h5 class="text-start mb-3 ">🏆 Mejores Puntajes:</h5>
+                        <table class="table table-dark text-light table-striped border border-secondary">
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Puntaje</th>
+                                <th scope="col">Tiempo</th>
+                                <th scope="col">Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody id="high-scores-body">
+                            </tbody>
+                        </table>
+        
+                        <button id="btn-restart" class="btn btn-outline-danger btn-lg">Jugar de Nuevo</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

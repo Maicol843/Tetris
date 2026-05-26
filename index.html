@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris Clásico</title>
+    <!--Bootstrap CSS-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <div class="container text-center">
+        <div id="start-screen" class="row justify-content-center">
+            <div class="portada col-md-6 p-5 rounded border border-secondary shadow-lg">
+                <h1 class="display-3 fw-bold text-primary mb-4">TETRIS</h1>
+                <p class="lead mb-4">Disfruta del clásico juego de bloques. <br>Usa las flechas del teclado para mover y rotar.</p>
+                <button id="btn-start" class="btn btn-primary btn-lg px-5 py-3 fw-bold">START GAME</button>
+            </div>
+        </div>
+
+        <div id="game-container" class="row justify-content-center align-items-center">
+            <div class="col-auto">
+                <canvas id="tetris" width="240" height="480"></canvas>
+            </div>
+            <div class="col-auto d-flex flex-column gap-3 text-center">
+                <div class="stats-box">
+                    <div class="text-white small fw-bold mb-1 tracking-wide">PUNTAJE</div>
+                    <h3 id="score" class="text-warning fw-bold mb-0 display-6">0</h3>
+                </div>
+                <div class="stats-box">
+                    <div class="text-white small fw-bold mb-1 tracking-wide">NIVEL</div>
+                    <h3 id="level" class="text-info fw-bold mb-0 display-6">1</h3>
+                </div>
+                <div class="stats-box">
+                    <div class="text-white small fw-bold mb-1 tracking-wide">TIEMPO</div>
+                    <h3 id="time" class="text-success fw-bold mb-0 display-6">00:00</h3>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-over-screen" class="row justify-content-center">
+            <div class="col-md-6 bg-dark p-5 rounded border border-danger shadow-lg">
+                <h1 class="display-4 fw-bold text-danger mb-3">GAME OVER</h1>
+                <h4 class="mb-4">Tu puntuación: <span id="final-score" class="text-warning">0</span></h4>
+                
+                <h5 class="text-start mb-3 text-muted">🏆 Mejores Puntajes:</h5>
+                <table class="table table-dark table-striped border border-secondary">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Puntaje</th>
+                            <th scope="col">Tiempo</th>
+                            <th scope="col">Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody id="high-scores-body">
+                        </tbody>
+                </table>
+
+                <button id="btn-restart" class="btn btn-outline-light btn-lg mt-3">Jugar de Nuevo</button>
+            </div>
+        </div>
+    </div>
+    <!--Bootstrap JS-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,57 +1,79 @@
-const COLS = 10;
+"use strict";
+// Configuración del tablero
+const COLS = 18;
 const ROWS = 20;
-const BLOCK_SIZE = 24;
+const BLOCK_SIZE = 24; // px
+// Definición de las piezas (Tetrominos) y sus colores
 const SHAPES = [
     [],
-    [[1, 1, 1, 1]],
-    [[1, 1, 1], [0, 1, 0]],
-    [[1, 1, 1], [1, 0, 0]],
-    [[1, 1, 1], [0, 0, 1]],
-    [[1, 1, 0], [0, 1, 1]],
-    [[0, 1, 1], [1, 1, 0]],
-    [[1, 1], [1, 1]]
+    [[1, 1, 1, 1]], // I
+    [[1, 1, 1], [0, 1, 0]], // T
+    [[1, 1, 1], [1, 0, 0]], // L
+    [[1, 1, 1], [0, 0, 1]], // J
+    [[1, 1, 0], [0, 1, 1]], // Z
+    [[0, 1, 1], [1, 1, 0]], // S
+    [[1, 1], [1, 1]] // O
 ];
-const COLORS = ['none', '#00f0f0', '#a000f0', '#f0a000', '#0000f0', '#f00000', '#00f000', '#f0f000'];
-
+const COLORS = [
+    'none',
+    '#00f0f0', // Cian
+    '#a000f0', // Púrpura
+    '#f0a000', // Naranja
+    '#0000f0', // Azul
+    '#f00000', // Rojo
+    '#00f000', // Verde
+    '#f0f000' // Amarillo
+];
 class TetrisGame {
+    canvas;
+    ctx;
+    grid;
+    score = 0;
+    lines = 0;
+    level = 1;
+    // Variables de tiempo
+    startTime = 0;
+    timerInterval = null;
+    gameInterval = null;
+    totalSeconds = 0;
+    // Pieza actual
+    currentPiece = null;
     constructor() {
-        this.score = 0;
-        this.lines = 0;
-        this.level = 1;
-        this.startTime = 0;
-        this.timerInterval = null;
-        this.gameInterval = null;
-        this.totalSeconds = 0;
-        this.currentPiece = null;
         this.canvas = document.getElementById('tetris');
         this.ctx = this.canvas.getContext('2d');
         this.grid = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
         this.initButtons();
     }
     initButtons() {
-        var _a, _b;
-        (_a = document.getElementById('btn-start')) === null || _a === void 0 ? void 0 : _a.addEventListener('click', () => this.start());
-        (_b = document.getElementById('btn-restart')) === null || _b === void 0 ? void 0 : _b.addEventListener('click', () => this.start());
+        document.getElementById('btn-start')?.addEventListener('click', () => this.start());
+        document.getElementById('btn-restart')?.addEventListener('click', () => this.start());
         document.addEventListener('keydown', (e) => this.handleInput(e));
     }
     start() {
+        // Alternar pantallas
         document.getElementById('start-screen').style.display = 'none';
         document.getElementById('game-over-screen').style.display = 'none';
         document.getElementById('game-container').style.display = 'flex';
+        // Reiniciar variables
         this.grid = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
         this.score = 0;
         this.lines = 0;
         this.level = 1;
         this.totalSeconds = 0;
         this.updateDOMStats();
+        // Iniciar temporizador
         this.startTime = Date.now();
-        if (this.timerInterval) clearInterval(this.timerInterval);
+        if (this.timerInterval)
+            clearInterval(this.timerInterval);
         this.timerInterval = setInterval(() => this.updateClock(), 1000);
+        // Generar primera pieza e iniciar loop del juego
         this.spawnPiece();
         this.resetGameSpeed();
     }
     resetGameSpeed() {
-        if (this.gameInterval) clearInterval(this.gameInterval);
+        if (this.gameInterval)
+            clearInterval(this.gameInterval);
+        // La velocidad aumenta (el intervalo baja) según el nivel
         const speed = Math.max(100, 1000 - (this.level - 1) * 100);
         this.gameInterval = setInterval(() => this.drop(), speed);
     }
@@ -69,6 +91,7 @@ class TetrisGame {
             x: Math.floor(COLS / 2) - Math.floor(SHAPES[id][0].length / 2),
             y: 0
         };
+        // Si colisiona apenas sale, es Game Over
         if (this.checkCollision(this.currentPiece.x, this.currentPiece.y, this.currentPiece.shape)) {
             this.gameOver();
         }
@@ -79,18 +102,22 @@ class TetrisGame {
                 if (shape[r][c]) {
                     const targetX = nx + c;
                     const targetY = ny + r;
-                    if (targetX < 0 || targetX >= COLS || targetY >= ROWS) return true;
-                    if (targetY >= 0 && this.grid[targetY][targetX]) return true;
+                    if (targetX < 0 || targetX >= COLS || targetY >= ROWS)
+                        return true;
+                    if (targetY >= 0 && this.grid[targetY][targetX])
+                        return true;
                 }
             }
         }
         return false;
     }
     drop() {
-        if (!this.currentPiece) return;
+        if (!this.currentPiece)
+            return;
         if (!this.checkCollision(this.currentPiece.x, this.currentPiece.y + 1, this.currentPiece.shape)) {
             this.currentPiece.y++;
-        } else {
+        }
+        else {
             this.lockPiece();
             this.clearLines();
             this.spawnPiece();
@@ -98,7 +125,8 @@ class TetrisGame {
         this.draw();
     }
     lockPiece() {
-        if (!this.currentPiece) return;
+        if (!this.currentPiece)
+            return;
         const { shape, colorIndex, x, y } = this.currentPiece;
         for (let r = 0; r < shape.length; r++) {
             for (let c = 0; c < shape[r].length; c++) {
@@ -115,13 +143,15 @@ class TetrisGame {
                 this.grid.splice(r, 1);
                 this.grid.unshift(Array(COLS).fill(0));
                 cleared++;
-                r++;
+                r++; // Re-evaluar la misma fila
             }
         }
         if (cleared > 0) {
+            // Sistema clásico de puntos estandarizado
             const pointsMap = [0, 100, 300, 500, 800];
             this.score += pointsMap[cleared] * this.level;
             this.lines += cleared;
+            // Subir de nivel cada 10 líneas
             const newLevel = Math.floor(this.lines / 10) + 1;
             if (newLevel !== this.level) {
                 this.level = newLevel;
@@ -131,7 +161,8 @@ class TetrisGame {
         }
     }
     handleInput(e) {
-        if (!this.currentPiece || document.getElementById('game-container').style.display !== 'flex') return;
+        if (!this.currentPiece || document.getElementById('game-container').style.display !== 'flex')
+            return;
         switch (e.key) {
             case 'ArrowLeft':
                 if (!this.checkCollision(this.currentPiece.x - 1, this.currentPiece.y, this.currentPiece.shape))
@@ -151,8 +182,10 @@ class TetrisGame {
         this.draw();
     }
     rotatePiece() {
-        if (!this.currentPiece) return;
+        if (!this.currentPiece)
+            return;
         const shape = this.currentPiece.shape;
+        // Transponer y revertir filas para rotación de 90 grados
         const rotated = shape[0].map((_, i) => shape.map(row => row[i]).reverse());
         if (!this.checkCollision(this.currentPiece.x, this.currentPiece.y, rotated)) {
             this.currentPiece.shape = rotated;
@@ -164,6 +197,7 @@ class TetrisGame {
     }
     draw() {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        // Dibujar Tablero fijo
         for (let r = 0; r < ROWS; r++) {
             for (let c = 0; c < COLS; c++) {
                 if (this.grid[r][c] > 0) {
@@ -171,6 +205,7 @@ class TetrisGame {
                 }
             }
         }
+        // Dibujar Pieza Activa
         if (this.currentPiece) {
             const { shape, colorIndex, x, y } = this.currentPiece;
             for (let r = 0; r < shape.length; r++) {
@@ -203,11 +238,15 @@ class TetrisGame {
             time: timeStr,
             date: new Date().toLocaleDateString()
         };
+        // Obtener del LocalStorage
         let scores = JSON.parse(localStorage.getItem('tetris_scores') || '[]');
         scores.push(newRecord);
+        // Ordenar de mayor a menor puntaje
         scores.sort((a, b) => b.score - a.score);
+        // Dejar solo el top 5
         scores = scores.slice(0, 5);
         localStorage.setItem('tetris_scores', JSON.stringify(scores));
+        // Renderizar tabla
         const tbody = document.getElementById('high-scores-body');
         tbody.innerHTML = '';
         scores.forEach((s, idx) => {
@@ -222,6 +261,7 @@ class TetrisGame {
         });
     }
 }
+// Inicializar el juego al cargar la página
 window.addEventListener('DOMContentLoaded', () => {
     new TetrisGame();
 });
